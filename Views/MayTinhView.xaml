@@ -1,0 +1,106 @@
+﻿<UserControl x:Class="QLNet.Views.MayTinhView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:QLNet.Views"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2.5*"/>
+            <!-- Left DataGrid List of clients -->
+            <ColumnDefinition Width="1.5*"/>
+            <!-- Right input details editing form -->
+        </Grid.ColumnDefinitions>
+
+        <!-- Left Table panel info -->
+        <Grid Grid.Column="0" Margin="0,0,16,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Search inputs bar -->
+            <Grid Grid.Row="0" Margin="0,0,0,12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBox Grid.Column="0" x:Name="TxtSearchPc" Padding="8" FontSize="11" Background="Azure" Foreground="#f1f5f9" BorderBrush="#1e293b" SnapsToDevicePixels="True"/>
+                <Button Grid.Column="1" Content="Tìm kiếm" Width="80" Margin="8,0,0,0" Background="#4f46e5" Foreground="White" FontSize="11" FontWeight="Bold"/>
+            </Grid>
+
+            <!-- Computer Client DataGrid -->
+            <DataGrid Grid.Row="1" x:Name="DgMayTinh" AutoGenerateColumns="False" CanUserAddRows="False" Background="Azure" BorderBrush="#1e293b" RowBackground="#090d16" AlternatingRowBackground="#111827" Foreground="#cbd5e1" HorizontalGridLinesBrush="#1e293b" VerticalGridLinesBrush="Transparent" HeadersVisibility="Column" SelectionMode="Single" SelectionUnit="FullRow">
+                <DataGrid.ColumnHeaderStyle>
+                    <Style TargetType="DataGridColumnHeader">
+                        <Setter Property="Background" Value="#020617"/>
+                        <Setter Property="Foreground" Value="#64748b"/>
+                        <Setter Property="Padding" Value="8"/>
+                        <Setter Property="BorderThickness" Value="0,0,0,1"/>
+                        <Setter Property="BorderBrush" Value="#1e293b"/>
+                        <Setter Property="FontWeight" Value="SemiBold"/>
+                        <Setter Property="FontSize" Value="10"/>
+                    </Style>
+                </DataGrid.ColumnHeaderStyle>
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="MÃ MÁY" Binding="{Binding MaMay}" Width="70" IsReadOnly="True"/>
+                    <DataGridTextColumn Header="TÊN MÁY" Binding="{Binding TenMay}" Width="100"/>
+                    <DataGridTextColumn Header="VÙNG MÁY" Binding="{Binding KhuVuc}" Width="80"/>
+                    <DataGridTextColumn Header="ĐƠN GIÁ/H" Binding="{Binding GiaGio, StringFormat={}{0:N0} đ}" Width="80"/>
+                    <DataGridTextColumn Header="CẤU HÌNH CPU" Binding="{Binding Configurations}" Width="*"/>
+                    <DataGridTextColumn Header="TRẠNG THÁI" Binding="{Binding TrangThai}" Width="80"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Grid>
+
+        <!-- Right Edit Form controls Panel -->
+        <Border Grid.Column="1" Background="Azure" BorderBrush="#1e293b" BorderThickness="1" CornerRadius="12" Padding="16">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Text="QUẢN LÝ" Foreground="#cbd5e1" FontSize="12" FontWeight="Bold" Margin="0,0,0,16"/>
+
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                    <StackPanel >
+                        <!-- MaMay -->
+                        <TextBlock Text="Mã máy" Foreground="#94a3b8" FontSize="11" FontWeight="Medium"/>
+                        <TextBox x:Name="TxtFormMaMay" Padding="8" FontSize="11" Background="Beige" Foreground="#f1f5f9" BorderBrush="#1e293b" />
+
+                        <!-- TenMay -->
+                        <TextBlock Text="Tên hiển thị máy" Foreground="#94a3b8" FontSize="11" FontWeight="Medium"/>
+                        <TextBox x:Name="TxtFormTenMay" Padding="8" FontSize="11" Background="Beige" Foreground="#f1f5f9" BorderBrush="#1e293b"/>
+
+                        <!-- Area / Type selection combobox -->
+                        <TextBlock Text="Phòng máy" Foreground="#94a3b8" FontSize="11" FontWeight="Medium"/>
+                        <ComboBox x:Name="CbFormKhuVuc" Padding="8" Background="#020617" BorderBrush="#1e293b" FontSize="11">
+                            <ComboBoxItem Content="VIP" IsSelected="True"/>
+                            <ComboBoxItem Content="Thuong"/>
+                            <ComboBoxItem Content="ThiDau"/>
+                        </ComboBox>
+
+                        <!-- Config description details -->
+                        <TextBlock Text="Thông số cấu hình máy " Foreground="#94a3b8" FontSize="11" FontWeight="Medium"/>
+                        <TextBox x:Name="TxtFormConfig" Height="60" TextWrapping="Wrap" AcceptsReturn="True" Padding="8" FontSize="11" Background="Beige" Foreground="#f1f5f9" BorderBrush="#1e293b"/>
+
+                        <!-- Action Buttons row -->
+                        <Grid Margin="0,16,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Button Grid.Column="0" Content="Thêm mới" Margin="0,0,4,0" Background="DarkRed" Foreground="White" Padding="10"/>
+                            <Button Grid.Column="1" Content="Cập nhật" Margin="4,0,4,0" Background="DarkRed" Foreground="White" Padding="10"/>
+                            <Button Grid.Column="2" Content="Xóa" Margin="4,0,0,0" Background="DarkRed" Foreground="White" Padding="10"/>
+                        </Grid>
+                    </StackPanel>
+                </ScrollViewer>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

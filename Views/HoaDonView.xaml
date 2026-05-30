@@ -1,0 +1,123 @@
+﻿<UserControl x:Class="QLNet.Views.HoaDonView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:QLNet.Views"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="3*"/>
+            <!-- Bills table search area view -->
+            <ColumnDefinition Width="2*"/>
+            <!-- POS receipt mini sheet simulator -->
+        </Grid.ColumnDefinitions>
+
+        <!-- Left Table search fields -->
+        <Grid Grid.Column="0" Margin="0,0,20,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Actions bars and exports -->
+            <Grid Grid.Row="0" Margin="0,0,0,16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBox Grid.Column="0" x:Name="TxtSearchBill" Padding="8" FontSize="11" Background="#090d16" Foreground="#f1f5f9" BorderBrush="#1e293b"/>
+                <Button Grid.Column="1" Content="Xuất Excel (ClosedXML)" Margin="8,0,0,0" Background="#10b981" Foreground="white" Padding="10,0,10,0" FontWeight="Bold" FontSize="10"/>
+            </Grid>
+
+            <!-- Dynamic data table invoices list -->
+            <DataGrid Grid.Row="1" x:Name="DgHoaDon" AutoGenerateColumns="False" CanUserAddRows="False" Background="#090d16" BorderBrush="#1e293b" RowBackground="#090d16" AlternatingRowBackground="#111827" Foreground="#cbd5e1" SelectionMode="Single" SelectionUnit="FullRow">
+                <DataGrid.ColumnHeaderStyle>
+                    <Style TargetType="DataGridColumnHeader">
+                        <Setter Property="Background" Value="#020617"/>
+                        <Setter Property="Foreground" Value="#64748b"/>
+                        <Setter Property="Padding" Value="8"/>
+                        <Setter Property="BorderThickness" Value="0,0,0,1"/>
+                        <Setter Property="BorderBrush" Value="#1e293b"/>
+                        <Setter Property="FontWeight" Value="SemiBold"/>
+                    </Style>
+                </DataGrid.ColumnHeaderStyle>
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="MÃ HÓA ĐƠN" Binding="{Binding MaHD}" Width="90" IsReadOnly="True"/>
+                    <DataGridTextColumn Header="MÃ MẤY" Binding="{Binding MaMay}" Width="80"/>
+                    <DataGridTextColumn Header="DATE LẬP BILLS" Binding="{Binding NgayLap, StringFormat=\{0:dd/MM/yyyy HH:mm\}}" Width="130"/>
+                    <DataGridTextColumn Header="MÃ KHÁCH" Binding="{Binding MaKH}" Width="80"/>
+                    <DataGridTextColumn Header="PHƯƠNG THỨC" Binding="{Binding PhuongThucThanhToan}" Width="100"/>
+                    <DataGridTextColumn Header="TỔNG TIỀN TRÍCH" Binding="{Binding TongTien, StringFormat={}{0:N0} đ}" Width="*"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Grid>
+
+        <!-- Right Side POS bill preview layout -->
+        <Border Grid.Column="1" Background="#090d16" BorderBrush="#1e293b" BorderThickness="1" CornerRadius="12" Padding="16">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <Grid Grid.Row="0" Margin="0,0,0,16">
+                    <TextBlock Text="BẢN XEM THỬ BIÊN LAI NHIỆT POS" Foreground="#cbd5e1" FontSize="11" FontWeight="Bold"/>
+                    <Button Content="In Hóa Đơn ⎙" Background="#4f46e5" Foreground="white" FontSize="10" FontWeight="Bold" Padding="6,2,6,2" HorizontalAlignment="Right" Click="BtnPrint_Click"/>
+                </Grid>
+
+                <!-- Simulated receipt paper layout -->
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                    <Border Background="#020617" BorderBrush="#1e293b" BorderThickness="1" CornerRadius="8" Padding="16"  >
+                        <StackPanel >
+                            <TextBlock Text="CYBER CHIẾN THẦN NET" FontSize="13" FontWeight="Bold" HorizontalAlignment="Center"/>
+                            <TextBlock Text="Địa chỉ: 123 Đường Chiến Thắng, Hà Nội" FontSize="10" Foreground="#64748b" HorizontalAlignment="Center"/>
+                            <TextBlock Text="------------------------" HorizontalAlignment="Center" Foreground="#334155"/>
+                            <TextBlock Text="HÓA ĐƠN THANH TOÁN" FontWeight="Bold" HorizontalAlignment="Center" FontSize="12" Foreground="#818cf8"/>
+                            <TextBlock Text="------------------------" HorizontalAlignment="Center" Foreground="#334155"/>
+
+                            <!-- Static template fields for code mapping bind in C# context -->
+                            <Grid>
+                                <TextBlock Text="Mã hóa đơn:"/>
+                                <TextBlock x:Name="TxtReceiptId" Text="HD00000" HorizontalAlignment="Right"/>
+                            </Grid>
+                            <Grid>
+                                <TextBlock Text="Ngày lập:"/>
+                                <TextBlock x:Name="TxtReceiptDate" Text="--/--/--" HorizontalAlignment="Right"/>
+                            </Grid>
+                            <Grid>
+                                <TextBlock Text="Trạm máy:"/>
+                                <TextBlock x:Name="TxtReceiptPc" Text="PC-..." HorizontalAlignment="Right"/>
+                            </Grid>
+
+                            <TextBlock Text="------------------------" HorizontalAlignment="Center" Foreground="#334155"/>
+                            <TextBlock Text="MẶT HÀNG / GIỜ CHƠI:" FontWeight="Bold" Margin="0,4,0,4" Foreground="#38bdf8"/>
+                            <ListBox x:Name="ListReceiptDetails" Background="Transparent" BorderThickness="0" Foreground="#cbd5e1">
+                                <!-- Dynamic binding details rows will put line records here -->
+                            </ListBox>
+
+                            <TextBlock Text="------------------------" HorizontalAlignment="Center" Foreground="#334155"/>
+                            <Grid>
+                                <TextBlock Text="Cộng tiền giờ máy:"/>
+                                <TextBlock x:Name="TxtReceiptBase" Text="0 đ" HorizontalAlignment="Right"/>
+                            </Grid>
+                            <Grid>
+                                <TextBlock Text="Tiền dịch vụ đồ ăn:"/>
+                                <TextBlock x:Name="TxtReceiptServices" Text="0 đ" HorizontalAlignment="Right"/>
+                            </Grid>
+                            <Grid>
+                                <TextBlock Text="Thuế GTGT (VAT 8%):"/>
+                                <TextBlock x:Name="TxtReceiptTax" Text="0 đ" HorizontalAlignment="Right"/>
+                            </Grid>
+                            <Grid Margin="0,8,0,0">
+                                <TextBlock Text="TỔNG PHẢI TRẢ:" FontWeight="Bold" FontSize="12" Foreground="#ea580c"/>
+                                <TextBlock x:Name="TxtReceiptTotal" Text="0 đ" FontWeight="Bold" FontSize="12" Foreground="#ea580c" HorizontalAlignment="Right"/>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+                </ScrollViewer>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

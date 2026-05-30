@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="7a961bbfab04486dae73442fb32879d8" Name="Diagram1">
+        <EntityTypeShape EntityType="QLNetModel.AuditLog" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNetModel.CTHD" Width="1.5" PointX="8.25" PointY="5.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNetModel.DichVu" Width="1.5" PointX="6" PointY="1.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNetModel.HoaDon" Width="1.5" PointX="3" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNetModel.KhachHang" Width="1.5" PointX="0.75" PointY="5.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNetModel.MayTinh" Width="1.5" PointX="3.75" PointY="1.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNetModel.NapTien" Width="1.5" PointX="3" PointY="10.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNetModel.NhanVien" Width="1.5" PointX="8.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNetModel.Phien" Width="1.5" PointX="6" PointY="5.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNetModel.TaiKhoan" Width="1.5" PointX="8.75" PointY="8.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNetModel.SystemConfig" Width="1.5" PointX="5.75" PointY="9.75" IsExpanded="true" />
+        <AssociationConnector Association="QLNetModel.FK_CTHD_DichVu" ManuallyRouted="false" />
+        <AssociationConnector Association="QLNetModel.FK_CTHD_HoaDon" ManuallyRouted="false" />
+        <AssociationConnector Association="QLNetModel.FK_HoaDon_KhachHang" ManuallyRouted="false" />
+        <AssociationConnector Association="QLNetModel.FK_HoaDon_May" ManuallyRouted="false" />
+        <AssociationConnector Association="QLNetModel.FK_HoaDon_Phien" ManuallyRouted="false" />
+        <AssociationConnector Association="QLNetModel.FK_NapTien_KhachHang" ManuallyRouted="false" />
+        <AssociationConnector Association="QLNetModel.FK_Phien_KhachHang" ManuallyRouted="false" />
+        <AssociationConnector Association="QLNetModel.FK_Phien_May" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

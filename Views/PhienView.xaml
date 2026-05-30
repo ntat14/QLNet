@@ -1,0 +1,159 @@
+﻿<UserControl x:Class="QLNet.Views.PhienView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:QLNet.Views"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="3*"/>
+            <!-- Computer Nodes Map grid board -->
+            <ColumnDefinition Width="1.8*"/>
+            <!-- Session Detail operations -->
+        </Grid.ColumnDefinitions>
+
+        <!-- Left Node Room Map items -->
+        <Grid Grid.Column="0" Margin="0,0,20,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Guide map header lines color states -->
+            <Grid Grid.Row="0" Margin="0,0,0,16">
+                <StackPanel Orientation="Horizontal">
+                    <Border Background="#1e293b" Width="12" Height="12" CornerRadius="3" Margin="0,0,4,0"/>
+                    <TextBlock Text="Trống" Foreground="#94a3b8" FontSize="11" Margin="0,0,16,0"/>
+
+                    <Border Background="#10b981" Width="12" Height="12" CornerRadius="3" Margin="0,0,4,0"/>
+                    <TextBlock Text="Đang chơi" Foreground="#10b981" FontSize="11" Margin="0,0,16,0"/>
+
+                    <Border Background="#ef4444" Width="12" Height="12" CornerRadius="3" Margin="0,0,4,0"/>
+                    <TextBlock Text="Bảo trì" Foreground="#ef4444" FontSize="11"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- Rooms list Wrap Panel nodes -->
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                <ItemsControl x:Name="ItemsComputerRooms">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel Orientation="Horizontal"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Button Style="{StaticResource ComputerNodeBtn}" Margin="6" Width="90" Height="90" Click="PCNode_Click">
+                                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding MaMay}" FontSize="12" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                    <TextBlock Text="{Binding TenMay}" FontSize="10" Opacity="0.8" HorizontalAlignment="Center" Margin="0,2,0,0"/>
+                                    <TextBlock Text="{Binding TrangThai}" FontSize="8" Margin="0,4,0,0" HorizontalAlignment="Center" Name="TxtStatusDot"/>
+                                </StackPanel>
+                            </Button>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </Grid>
+
+        <!-- Right Session operational Controller side panel and Billing calculator -->
+        <Border Grid.Column="1" Background="#090d16" BorderBrush="#1e293b" BorderThickness="1" CornerRadius="12" Padding="16">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Text="QUẢN LÝ PHIÊN - HOẠT ĐỘNG PHIÊN" Foreground="#cbd5e1" FontSize="12" FontWeight="Bold" Margin="0,0,0,16"/>
+
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <!-- Machine node and category label -->
+                        <Grid>
+                            <TextBlock Text="Trạm máy làm việc:" Foreground="#94a3b8" FontSize="11"/>
+                            <TextBlock x:Name="TxtSelectedPcId" Text="Chưa chọn máy" Foreground="#6366f1" FontSize="12" FontWeight="Bold" HorizontalAlignment="Right"/>
+                        </Grid>
+
+                        <!-- Member association input fields -->
+                        <TextBlock Text="Chọn hội viên (Hoặc khách vãng lai trống)" Foreground="#94a3b8" FontSize="11" FontWeight="Medium"/>
+                        <ComboBox x:Name="CbFormMembersList" Padding="8" Background="#020617" FontSize="11" BorderBrush="#1e293b"/>
+
+                        <!-- Action controls: start a gaming session -->
+                        <Button x:Name="BtnFormStartSession" Content="MỞ PHIÊN MÁY" Background="#10b981" Foreground="White" Padding="10" FontWeight="Bold" Margin="0,4,0,4"/>
+
+                        <Border Background="#020617" BorderBrush="#1e293b" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,8,0,8" Name="PanelActiveSessionDetails" Visibility="Collapsed">
+                            <StackPanel >
+                                <TextBlock Text="THÔNG TIN PHIÊN ĐANG CHƠI" Foreground="#6366f1" FontSize="10" FontWeight="Bold"/>
+                                <Grid>
+                                    <TextBlock Text="Giờ vào chơi:" Foreground="#64748b" FontSize="11"/>
+                                    <TextBlock x:Name="TxtActiveTimeStart" Text="--:--" Foreground="#cbd5e1" FontSize="11" HorizontalAlignment="Right"/>
+                                </Grid>
+                                <Grid>
+                                    <TextBlock Text="Khách hàng chơi:" Foreground="#64748b" FontSize="11"/>
+                                    <TextBlock x:Name="TxtActiveCustName" Text="..." Foreground="#cbd5e1" FontSize="11" HorizontalAlignment="Right"/>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Order snacks drinks service sub panel -->
+                        <Border BorderBrush="#1e293b" BorderThickness="0,1,0,0" Padding="0,12,0,0" Margin="0,8,0,0">
+                            <StackPanel >
+                                <TextBlock Text="GỌI DỊCH VỤ THỰC ĐƠN ĐỒ ĂN" Foreground="#38bdf8" FontSize="11" FontWeight="Bold"/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="80"/>
+                                    </Grid.ColumnDefinitions>
+                                    <ComboBox Grid.Column="0" x:Name="CbMenuSnacks" Padding="8" Background="#020617" BorderBrush="#1e293b" FontSize="11"/>
+                                    <TextBox Grid.Column="1" x:Name="TxtQtySnack" Text="1" Padding="8" FontSize="11" Background="#020617" Foreground="#f1f5f9" BorderBrush="#1e293b" Margin="4,0,0,0" HorizontalAlignment="Right" Width="60"/>
+                                </Grid>
+                                <Button x:Name="BtnAddSnack" Content="Gọi thêm món thực phẩm" Background="#0284c7" Foreground="white" Padding="8" FontSize="11"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- End session calculations payout billing receipts actions -->
+                        <Border BorderBrush="#1e293b" BorderThickness="0,1,0,0" Padding="0,12,0,0" Margin="0,12,0,0">
+                            <StackPanel>
+                                <TextBlock Text="TỔNG TIỀN QUY KẾ" Foreground="#ea580c" FontSize="11" FontWeight="Bold"/>
+                                <Grid>
+                                    <TextBlock Text="Chi phí giờ chơi" Foreground="#94a3b8" FontSize="11"/>
+                                    <TextBlock x:Name="TxtBillBase" Text="0 đ" Foreground="#f1f5f9" FontSize="11" HorizontalAlignment="Right"/>
+                                </Grid>
+                                <Grid>
+                                    <TextBlock Text="Chi phí dịch vụ ăn uống" Foreground="#94a3b8" FontSize="11"/>
+                                    <TextBlock x:Name="TxtBillService" Text="0 đ" Foreground="#f1f5f9" FontSize="11" HorizontalAlignment="Right"/>
+                                </Grid>
+                                <Grid>
+                                    <TextBlock Text="Tổng thành toán trích thuế" Foreground="#ea580c" FontSize="13" FontWeight="Bold"/>
+                                    <TextBlock x:Name="TxtBillTotal" Text="0 đ" Foreground="#ea580c" FontSize="14" FontWeight="Bold" HorizontalAlignment="Right"/>
+                                </Grid>
+                                <Button x:Name="BtnCompleteSession" Content="IN HÓA ĐƠN &amp; TÌM GIAO DỊCH" Background="#ea580c" Foreground="white" Padding="12" FontWeight="Bold" FontSize="12"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </Grid>
+        </Border>
+    </Grid>
+
+    <UserControl.Resources>
+        <!-- Custom triggers for computer node maps buttons status -->
+        <Style x:Key="ComputerNodeBtn" TargetType="Button">
+            <Setter Property="Background" Value="#172554"/>
+            <Setter Property="Foreground" Value="#ffffff"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="#1e3a8a"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border CornerRadius="12" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+</UserControl>

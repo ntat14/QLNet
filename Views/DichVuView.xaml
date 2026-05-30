@@ -1,0 +1,96 @@
+﻿<UserControl x:Class="QLNet.Views.DichVuView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:QLNet.Views"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2.5*"/>
+            <!-- Left F&B data List view -->
+            <ColumnDefinition Width="1.5*"/>
+            <!-- Right Item details edit control -->
+        </Grid.ColumnDefinitions>
+
+        <Grid Grid.Column="0" Margin="0,0,16,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Search utilities -->
+            <Grid Grid.Row="0" Margin="0,0,0,12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBox Grid.Column="0" x:Name="TxtSearchServices" Padding="8" FontSize="11" Background="Azure" Foreground="#f1f5f9" BorderBrush="#1e293b"/>
+                <Button Grid.Column="1" Content="Lọc menu" Width="80" Margin="8,0,0,0" Background="#4f46e5" Foreground="White" FontSize="11" FontWeight="Bold"/>
+            </Grid>
+
+            <!-- Main Menu food table -->
+            <DataGrid Grid.Row="1" x:Name="DgDichVu" AutoGenerateColumns="False" CanUserAddRows="False" Background="Azure" BorderBrush="#1e293b" RowBackground="#090d16" AlternatingRowBackground="#111827" Foreground="#cbd5e1" HorizontalGridLinesBrush="#1e293b" SelectionMode="Single" SelectionUnit="FullRow">
+                <DataGrid.ColumnHeaderStyle>
+                    <Style TargetType="DataGridColumnHeader">
+                        <Setter Property="Background" Value="#020617"/>
+                        <Setter Property="Foreground" Value="#64748b"/>
+                        <Setter Property="Padding" Value="8"/>
+                        <Setter Property="BorderThickness" Value="0,0,0,1"/>
+                        <Setter Property="BorderBrush" Value="#1e293b"/>
+                        <Setter Property="FontWeight" Value="SemiBold"/>
+                    </Style>
+                </DataGrid.ColumnHeaderStyle>
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="MÃ DV" Binding="{Binding MaDV}" Width="70" IsReadOnly="True"/>
+                    <DataGridTextColumn Header="TÊN SẢN PHẨM" Binding="{Binding TenDV}" Width="150"/>
+                    <DataGridTextColumn Header="LOẠI DV" Binding="{Binding LoaiDV}" Width="90"/>
+                    <DataGridTextColumn Header="ĐƠN GIÁ BÁN" Binding="{Binding DonGia, StringFormat={}{0:N0} đ}" Width="100"/>
+                    <DataGridTextColumn Header="SỐ LƯỢNG TỒN KHỎ" Binding="{Binding TonKho}" Width="100"/>
+                    <DataGridTextColumn Header="ĐVT" Binding="{Binding DonViTinh}" Width="*"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Grid>
+
+        <!-- Form modify items and stocks levels details -->
+        <Border Grid.Column="1" Background="Azure" BorderBrush="#1e293b" BorderThickness="1" CornerRadius="12" Padding="16">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Text="QUẢN LÝ  DỊCH VỤ" Foreground="Black" FontSize="12" FontWeight="Bold" Margin="0,0,0,16"/>
+
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                    <StackPanel >
+                        <TextBlock Text="Mã dịch vụ hàng hóa*" Foreground="#94a3b8" FontSize="11" FontWeight="Medium"/>
+                        <TextBox x:Name="TxtFormMaDV" Padding="8" FontSize="11" Background="#020617" Foreground="#f1f5f9" BorderBrush="#1e293b"/>
+
+                        <TextBlock Text="Tên gọi mặt hàng" Foreground="#94a3b8" FontSize="11" FontWeight="Medium"/>
+                        <TextBox x:Name="TxtFormTenDV" Padding="8" FontSize="11" Background="#020617" Foreground="#f1f5f9" BorderBrush="#1e293b"/>
+
+                        <TextBlock Text="Đơn vị tính (Lon/Bát/Cái)" Foreground="#94a3b8" FontSize="11" FontWeight="Medium"/>
+                        <TextBox x:Name="TxtFormUnit" Padding="8" FontSize="11" Background="#020617" Foreground="#f1f5f9" BorderBrush="#1e293b"/>
+
+                        <TextBlock Text="Đơn giá bán ra (đ)" Foreground="#94a3b8" FontSize="11" FontWeight="Medium"/>
+                        <TextBox x:Name="TxtFormPrice" Padding="8" FontSize="11" Background="#020617" Foreground="#f1f5f9" BorderBrush="#1e293b"/>
+
+                        <TextBlock Text="Mức tồn kho hiện thời (Lượng dự phòng)" Foreground="#94a3b8" FontSize="11" FontWeight="Medium"/>
+                        <TextBox x:Name="TxtFormStockQty" Padding="8" FontSize="11" Background="#020617" Foreground="#f1f5f9" BorderBrush="#1e293b"/>
+
+                        <Grid Margin="0,16,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Button Grid.Column="0" Content="Cập nhật" Margin="0,0,4,0" Background="DarkRed" Foreground="white" Padding="10"/>
+                            <Button Grid.Column="1" Content="Ngừng kinh doanh" Margin="4,0,0,0" Background="DarkRed" Foreground="white" Padding="10"/>
+                        </Grid>
+                    </StackPanel>
+                </ScrollViewer>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

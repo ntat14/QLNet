@@ -1,0 +1,160 @@
+﻿<Window x:Class="QLNet.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+       xmlns:sys="clr-namespace:System;assembly=mscorlib"
+         xmlns:viewModels="clr-namespace:QLNet.ViewModels"
+        xmlns:local="clr-namespace:QLNet.Views"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="#020617"
+       
+        >
+    <Window.DataContext>
+        <viewModels:MainViewModel />
+    </Window.DataContext>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="40"/>
+            <!-- Title bar mimicking Windows OS -->
+            <RowDefinition Height="*"/>
+            <!-- Main Frame Grid workspace -->
+            <RowDefinition Height="26"/>
+            <!-- Statusbar workspace bottom -->
+        </Grid.RowDefinitions>
+
+        <!-- 1. Top Titlebar Dashboard Frame -->
+        <Border Grid.Row="0" Background="#0b0f19" BorderBrush="#1e293b" BorderThickness="0,0,0,1">
+            <Grid Margin="16,0,16,0">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Path Data="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm0-4h-2V7h2v8z" Fill="#6366f1" Width="16" Height="16" Margin="0,0,8,0"/>
+                    <TextBlock Text="CYBER NET CHAMPION - [WPF APPLICATION MANAGER]" Foreground="#cbd5e1" FontSize="11" FontWeight="Bold"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <Ellipse Width="6" Height="6" Fill="#10b981" Margin="0,0,6,0"/>
+                    <TextBlock Text="Database Connected:" Foreground="#10b981" FontSize="10" FontWeight="SemiBold" Margin="0,0,20,0"/>
+                    <Button Content="✕" Width="30" Height="30" Background="Transparent" Foreground="#64748b" FontSize="13" BorderThickness="0" Cursor="Hand" Name="BtnMinimizeClose" Click="BtnMinimizeClose_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- 2. Primary Workspace Panel split sidebar vs main viewport -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="240"/>
+                <!-- Navigation Side menu panel -->
+                <ColumnDefinition Width="*"/>
+                <!-- Variable Active View canvas -->
+            </Grid.ColumnDefinitions>
+
+            <!-- Menu Navigation rail Left bar -->
+            <Border Grid.Column="0" Background="#0b0f19" BorderBrush="#1e293b" BorderThickness="0,0,1,0">
+                <Grid Margin="16">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <!-- Current User Card Info -->
+                        <RowDefinition Height="*"/>
+                        <!-- Sidebar Menu Buttons items list -->
+                        <RowDefinition Height="Auto"/>
+                        <!-- Log out Button bottom -->
+                    </Grid.RowDefinitions>
+
+                    <!-- Staff working shift header info -->
+                    <Border Grid.Row="0" Background="#030712" BorderBrush="#1e293b" BorderThickness="1" CornerRadius="12" Padding="12" Margin="0,0,0,20">
+                        <StackPanel>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Border Grid.Column="0" Width="30" Height="30" Background="#1e1b4b" CornerRadius="15">
+                                    <TextBlock Text="A" Foreground="#818cf8" FontSize="12" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" Name="TxtStaffInital"/>
+                                </Border>
+                                <StackPanel Grid.Column="1" Margin="8,0,0,0" VerticalAlignment="Center">
+                                    <TextBlock x:Name="TxtStaffName" Text="Admin Manager" Foreground="#f1f5f9" FontSize="11" FontWeight="Bold"/>
+                                    <TextBlock x:Name="TxtStaffRole" Text="ADMINISTRATOR" Foreground="#64748b" FontSize="8" FontWeight="SemiBold"/>
+                                </StackPanel>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Navigation stack controls -->
+                    <StackPanel Grid.Row="1">
+                        <TextBlock Text="HỆ THỐNG" Foreground="#475569" FontSize="9" FontWeight="Bold" Margin="8,0,0,6" />
+                        <RadioButton Content="Tổng Quan DB" IsChecked="True" Checked="NavBtn_Click" Tag="Dashboard"/>
+                        <RadioButton Content="Sơ Đồ Phòng Máy &amp; Bills" Checked="NavBtn_Click" Tag="Phien"/>
+
+                        <TextBlock Text="DANH MỤC (CRUD)" Foreground="#475569" FontSize="9" FontWeight="Bold" Margin="8,16,0,6" />
+                        <RadioButton Content="Quản Lý Máy Trạm" Checked="NavBtn_Click" Tag="MayTinh"/>
+                        <RadioButton Content="Khách Hàng Hội Viên" Checked="NavBtn_Click" Tag="KhachHang"/>
+                        <RadioButton Content="Dịch Vụ F&amp;B" Checked="NavBtn_Click" Tag="DichVu"/>
+
+                        <TextBlock Text="THỐNG KÊ CHI PHÍ" Foreground="#475569" FontSize="9" FontWeight="Bold" Margin="8,16,0,6" />
+                        <RadioButton Content="Tra Cứu Hóa Đơn" Checked="NavBtn_Click" Tag="HoaDon"/>
+                        <RadioButton  Content="Cấu Hình Hệ Thống" Checked="NavBtn_Click" Tag="CaiDat"/>
+                    </StackPanel>
+
+                    <!-- LogOut trigger footer item -->
+                    <Button Grid.Row="2" Content="ĐĂNG XUẤT CA TRỰC" Background="Transparent" Foreground="#f87171" BorderBrush="#311c1c" BorderThickness="1" Padding="12" FontSize="10" FontWeight="Bold" Cursor="Hand" Click="BtnLogout_Click">
+                        <Button.Resources>
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="8"/>
+                            </Style>
+                        </Button.Resources>
+                    </Button>
+                </Grid>
+            </Border>
+
+            <!-- Dynamic user control swap area -->
+            <ContentControl x:Name="ActiveViewPresenter" Grid.Column="1" Margin="24"/>
+        </Grid>
+
+        <!-- 3. Lower Windows WPF Status bar -->
+        <Border Grid.Row="2" Background="#0b0f19" BorderBrush="#1e293b" BorderThickness="0,1,0,0">
+            <Grid Margin="16,0,16,0">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="Nhân viên trực:" Foreground="#64748b" FontSize="9"/>
+                    <TextBlock x:Name="StatusBarStaff" Text="N/A" Foreground="#94a3b8" FontSize="9" FontWeight="Bold" Margin="4,0,16,0"/>
+                    <TextBlock Text="Connect State: OK" Foreground="#10b981" FontSize="9" FontWeight="SemiBold"/>
+                </StackPanel>
+                <TextBlock Text="Server time logic 2026 Stable Net8-WPF" Foreground="#64748b" FontSize="9" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+            </Grid>
+        </Border>
+    </Grid>
+
+    <Window.Resources>
+        <!-- Specialized nav rail button triggers styles for Sidebar -->
+        <Style x:Key="NavButtonStyle" TargetType="RadioButton">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Foreground" Value="#94a3b8"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="Margin" Value="0,2,0,2"/>
+            <Setter Property="Padding" Value="12,8,12,8"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border x:Name="border" CornerRadius="8" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#4f46e5"/>
+                                <Setter Property="Foreground" Value="#ffffff"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#171e30"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+</Window>

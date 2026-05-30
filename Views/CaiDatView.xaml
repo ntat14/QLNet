@@ -1,0 +1,94 @@
+﻿<UserControl x:Class="QLNet.Views.CaiDatView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:QLNet.Views"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2.5*"/>
+            <!-- Form parameter panel options -->
+            <ColumnDefinition Width="1.5*"/>
+            <!-- Side tips connect tools documentation -->
+        </Grid.ColumnDefinitions>
+
+        <!-- Configuration Settings form list panel -->
+        <Border Grid.Column="0" Background="#090d16" BorderBrush="#1e293b" BorderThickness="1" CornerRadius="12" Padding="20">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="auto"></RowDefinition>
+                    <RowDefinition Height="*"></RowDefinition>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Text=" THAM SỐ DOANH NGHIỆP" Foreground="#cbd5e1" FontSize="13" FontWeight="Bold" Margin="0,0,0,20"/>
+
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                    <StackPanel >
+                        <!-- Brand Identity inputs -->
+                        <TextBlock Text="Cyber Net (In Bill)*" Foreground="#cbd5e1" FontSize="11" FontWeight="Medium"/>
+                        <TextBox x:Name="TxtCfgBrand" Padding="8" FontSize="11" Background="Azure" Foreground="#f1f5f9" BorderBrush="#1e293b"/>
+
+                        <TextBlock Text="Địa chỉ " Foreground="Azure" FontSize="11" FontWeight="Medium"/>
+                        <TextBox x:Name="TxtCfgAddress" Padding="8" FontSize="11" Background="Azure" Foreground="#f1f5f9" BorderBrush="#1e293b"/>
+
+                        <!-- Set hourly configurations level VIP / Elite / Normal zones -->
+                        <Border BorderBrush="#1e293b" BorderThickness="0,1,0,0" Padding="0,16,0,0" Margin="0,8,0,0">
+                            <StackPanel>
+                                <TextBlock Text="BẢNG  ĐƠN GIÁ MÁY (đ/giờ)" Foreground="#818cf8" FontSize="11" FontWeight="Bold"/>
+
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <!-- Price VIP -->
+                                    <StackPanel Grid.Column="0" Margin="0,0,6,0">
+                                        <TextBlock Text="Vùng VIP" Foreground="#eab308" FontSize="10" Margin="0,0,0,4"/>
+                                        <TextBox x:Name="TxtPriceVip" Padding="8" Text="12000" FontSize="11" Background="#020617" Foreground="#eab308" FontWeight="Bold" BorderBrush="#1e293b" HorizontalAlignment="Stretch"/>
+                                    </StackPanel>
+                                    <!-- Price Normal -->
+                                    <StackPanel Grid.Column="1" Margin="6,0,6,0">
+                                        <TextBlock Text="Vùng Thường" Foreground="#cbd5e1" FontSize="10" Margin="0,0,0,4"/>
+                                        <TextBox x:Name="TxtPriceNormal" Padding="8" Text="6000" FontSize="11" Background="#020617" Foreground="#cbd5e1" FontWeight="Bold" BorderBrush="#1e293b" HorizontalAlignment="Stretch"/>
+                                    </StackPanel>
+                                    <!-- Price Arena -->
+                                    <StackPanel Grid.Column="2" Margin="6,0,0,0">
+                                        <TextBlock Text="Vùng Đấu" Foreground="#f43f5e" FontSize="10" Margin="0,0,0,4"/>
+                                        <TextBox x:Name="TxtPriceArena" Padding="8" Text="18000" FontSize="11" Background="#020617" Foreground="#f43f5e" FontWeight="Bold" BorderBrush="#1e293b" HorizontalAlignment="Stretch"/>
+                                    </StackPanel>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- VAT and Tax percentages config -->
+                        <TextBlock Text="Phụ thu VAT (%)" Foreground="#cbd5e1" FontSize="11" FontWeight="Medium" Margin="0,8,0,0"/>
+                        <TextBox x:Name="TxtTaxPercent" Text="8" Padding="8" FontSize="11" Background="#020617" Foreground="#f1f5f9" BorderBrush="#1e293b" Width="100" HorizontalAlignment="Left"/>
+
+                        <!-- Action Submit command saves -->
+                        <Button x:Name="BtnSaveConfig" Content="LƯU TOÀN BỘ CẤU HÌNH THAY ĐỖI" Background="#4f46e5" Foreground="white" Padding="12" FontWeight="Bold" FontSize="11" Margin="0,16,0,0"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </Grid>
+        </Border>
+
+        <!-- Connection Strings & WPF architecture templates hints pane -->
+        <Border Grid.Column="1" Background="#090d16" BorderBrush="#1e293b" BorderThickness="1" CornerRadius="12" Padding="16" Margin="16,0,0,0">
+            <StackPanel >
+                <TextBlock Text="KẾT NỐI CHUỖI CƠ SỞ DỮ LIỆU" Foreground="#10b981" FontSize="11" FontWeight="Bold"/>
+                <TextBlock Text="Bạn có thể sửa đổi chuỗi dsn kết nối cho Entity Framework SQL Server tại đây:" TextWrapping="Wrap" Foreground="#64748b" FontSize="10"/>
+
+                <Border Background="#020617" BorderBrush="#1e293b" BorderThickness="1" CornerRadius="6" Padding="8">
+                    <TextBlock Text="Server=.;Database=CyberNetDb;Trusted_Connection=True;TrustServerCertificate=True;" FontFamily="Consolas" FontSize="9" Foreground="#38bdf8" TextWrapping="Wrap"/>
+                </Border>
+
+                <TextBlock Text="Database Migrations CLI:" Foreground="#cbd5e1" FontSize="10" FontWeight="Bold" Margin="0,8,0,0"/>
+                <Border Background="#020617" BorderBrush="#1e293b" BorderThickness="1" CornerRadius="6" Padding="8">
+                    <TextBlock Text="dotnet ef migrations add InitialCreate&#x0a;dotnet ef database update" FontFamily="Consolas" FontSize="9" Foreground="#64748b"/>
+                </Border>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

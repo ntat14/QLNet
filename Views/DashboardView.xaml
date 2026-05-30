@@ -1,0 +1,89 @@
+﻿<UserControl x:Class="QLNet.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:QLNet.Views"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <!-- Title grid Info -->
+            <RowDefinition Height="Auto"/>
+            <!-- Cards Grid widgets -->
+            <RowDefinition Height="*"/>
+            <!-- Data view activities logging -->
+        </Grid.RowDefinitions>
+
+        <!-- View section header -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,20">
+            <TextBlock Text="HỆ THỐNG " Foreground="#f8fafc" FontSize="18" FontWeight="Bold"/>
+            <TextBlock Text="Cơ sở hoạt động nghiệp vụ mạng nội bộ CyberNet" Foreground="#64748b" FontSize="11" Margin="0,2,0,0"/>
+        </StackPanel>
+
+        <!-- KPI dashboard cards grid -->
+        <Grid Grid.Row="1" Margin="0,0,0,24">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Item 1: Total computers active status -->
+            <Border Grid.Column="0" Background="LavenderBlush" BorderBrush="#1e293b" BorderThickness="1" CornerRadius="12" Padding="16" Margin="0,0,8,0">
+                <StackPanel>
+                    <TextBlock Text="ĐANG HOẠT ĐỘNG" Foreground="#ef4444" FontSize="10" FontWeight="Bold"/>
+                    <TextBlock x:Name="TxtActiveCount" Text="12 / 20 máy" Foreground="#ef4444" FontSize="20" FontWeight="Bold" Margin="0,6,0,0"/>
+                    <TextBlock Text="Hiệu suất sử dụng 60%" Foreground="#64748b" FontSize="9" Margin="0,2,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Item 2: Active members count -->
+            <Border Grid.Column="1" Background="LavenderBlush" BorderBrush="#1e293b" BorderThickness="1" CornerRadius="12" Padding="16" Margin="8,0,8,0">
+                <StackPanel>
+                    <TextBlock Text="HỘI VIÊN ĐĂNG KÝ" Foreground="#38bdf8" FontSize="10" FontWeight="Bold"/>
+                    <TextBlock x:Name="TxtMemberCount" Text="142 HV" Foreground="#38bdf8" FontSize="20" FontWeight="Bold" Margin="0,6,0,0"/>
+                    <TextBlock Text="Đã thực hiện top-up thành công" Foreground="#64748b" FontSize="9" Margin="0,2,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Item 3: Service catalog revenue -->
+            <Border Grid.Column="2" Background="LavenderBlush" BorderBrush="#1e293b" BorderThickness="1" CornerRadius="12" Padding="16" Margin="8,0,8,0">
+                <StackPanel>
+                    <TextBlock Text="DOANH THU ĐỘC LẬP" Foreground="#10b981" FontSize="10" FontWeight="Bold"/>
+                    <TextBlock x:Name="TxtDailyRevenue" Text="2,450,000 đ" Foreground="#10b981" FontSize="20" FontWeight="Bold" Margin="0,6,0,0"/>
+                    <TextBlock Text="Tự động tính thuế VAT 8% thực thu" Foreground="#64748b" FontSize="9" Margin="0,2,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Item 4: Fast DB backup and configuration actions -->
+            <Border Grid.Column="3" Background="LavenderBlush" BorderBrush="#1e293b" BorderThickness="1" CornerRadius="12" Padding="16" Margin="8,0,0,0">
+                <StackPanel VerticalAlignment="Center">
+                    <Button Content="SAO LƯU SQL SERVER" Command="{Binding BackupDbCommand}" Height="30" Background="Crimson" Foreground="#10b981" BorderBrush="#10b981" BorderThickness="0.8" FontSize="10" FontWeight="Bold" Cursor="Hand">
+                        <Button.Resources>
+                            <Style TargetType="Border">
+                              
+                            </Style>
+                        </Button.Resources>
+                    </Button>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- Lower Panel Section: DB Logger trace lines -->
+        <Border Grid.Row="2" Background="#090d16" BorderBrush="#1e293b" BorderThickness="1" CornerRadius="12" Padding="16">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Row="0" Text="MÔ PHỎNG LOG TRUY VẤN TRANSACTION SQL" Foreground="#cbd5e1" FontSize="12" FontWeight="Bold" Margin="0,0,0,12"/>
+                <ListBox Grid.Row="1" x:Name="ListActionLogs" Background="Azure" BorderBrush="#1e293b" BorderThickness="1" Padding="8" Foreground="#818cf8" FontFamily="Consolas" FontSize="11">
+                    <!-- Dynamic logs output lines will map directly inside WPF C# code-behind -->
+                </ListBox>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

@@ -1,0 +1,101 @@
+﻿<UserControl x:Class="QLNet.Views.KhachHangView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:QLNet.Views"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2.5*"/>
+            <!-- Members dynamic listing -->
+            <ColumnDefinition Width="1.5*"/>
+            <!-- Form top up logic card -->
+        </Grid.ColumnDefinitions>
+
+        <!-- Sidebar dynamic list of register users database tables -->
+        <Grid Grid.Column="0" Margin="0,0,16,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Head toolbar -->
+            <Grid Grid.Row="0" Margin="0,0,0,12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBox Grid.Column="0" x:Name="TxtSearchMember" Padding="8" FontSize="11" Background="Azure" Foreground="#f1f5f9" BorderBrush="#1e293b"/>
+                <Button Grid.Column="1" Content="Tra cứu" Width="80" Margin="8,0,0,0" Background="#4f46e5" Foreground="White" FontSize="11" FontWeight="Bold"/>
+            </Grid>
+
+            <!-- Members DataGrid tables -->
+            <DataGrid Grid.Row="1" x:Name="DgKhachHang" AutoGenerateColumns="False" CanUserAddRows="False" Background="Azure" BorderBrush="#1e293b" RowBackground="#090d16" AlternatingRowBackground="#111827" Foreground="#cbd5e1" HorizontalGridLinesBrush="#1e293b" VerticalGridLinesBrush="Transparent" SelectionMode="Single" SelectionUnit="FullRow">
+                <DataGrid.ColumnHeaderStyle>
+                    <Style TargetType="DataGridColumnHeader">
+                        <Setter Property="Background" Value="#020617"/>
+                        <Setter Property="Foreground" Value="#64748b"/>
+                        <Setter Property="Padding" Value="8"/>
+                        <Setter Property="BorderThickness" Value="0,0,0,1"/>
+                        <Setter Property="BorderBrush" Value="#1e293b"/>
+                        <Setter Property="FontWeight" Value="SemiBold"/>
+                    </Style>
+                </DataGrid.ColumnHeaderStyle>
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="MÃ KH" Binding="{Binding MaKH}" Width="80" IsReadOnly="True"/>
+                    <DataGridTextColumn Header="HỌ VÀ TEN" Binding="{Binding HoTen}" Width="150"/>
+                    <DataGridTextColumn Header="SỐ ĐIỆN THOẠI" Binding="{Binding Sdt}" Width="100"/>
+                    <DataGridTextColumn Header="SỐ DƯ VÍ NẠP" Binding="{Binding KhachHangs, StringFormat={}{0:N0} đ}" Width="110"/>
+                    <DataGridTextColumn Header="NGÀY THAM GIA" Binding="{Binding NgayTao, StringFormat=\{0:dd/MM/yyyy\}}" Width="*"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Grid>
+
+        <!-- Member detail operations and Top Up card system -->
+        <Border Grid.Column="1" Background="Azure" BorderBrush="#1e293b" BorderThickness="1" CornerRadius="12" Padding="16">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Text="HỒ SƠ HỘI VIÊN " Foreground="Black" FontSize="12" FontWeight="Bold" Margin="0,0,0,16"/>
+
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                    <StackPanel >
+                        <!-- Profile identifiers infos -->
+                        <TextBlock Text="Mã Hội Viên / Tên tài khoản*" Foreground="#94a3b8" FontSize="11" FontWeight="Medium"/>
+                        <TextBox x:Name="TxtFormMaKH" Padding="8" FontSize="11" Background="#020617" Foreground="#f1f5f9" BorderBrush="#1e293b"/>
+
+                        <TextBlock Text="Tên Đầy Đủ (Họ tên đệm)" Foreground="#94a3b8" FontSize="11" FontWeight="Medium"/>
+                        <TextBox x:Name="TxtFormHoTen" Padding="8" FontSize="11" Background="#020617" Foreground="#f1f5f9" BorderBrush="#1e293b"/>
+
+                        <TextBlock Text="Mật khẩu hội viên bảo mật" Foreground="#94a3b8" FontSize="11" FontWeight="Medium"/>
+                        <TextBox x:Name="TxtFormPassword" Padding="8" FontSize="11" Background="#020617" Foreground="#f1f5f9" BorderBrush="#1e293b"/>
+
+                        <!-- Payout / Deposit Topup form operations block -->
+                        <Border BorderBrush="#1e293b" BorderThickness="0,1,0,0" Padding="0,12,0,0" Margin="0,8,0,0">
+                            <StackPanel>
+                                <TextBlock Text="GIAO DỊCH TIỀN NẠP VÀO VÍ" Foreground="#10b981" FontSize="11" FontWeight="Bold"/>
+                                <TextBlock Text="Số tiền gửi nạp thêm (VND)" Foreground="#94a3b8" FontSize="10"/>
+                                <TextBox x:Name="TxtTopUpAmount" Text="10000" Padding="8" FontSize="11" Background="#020617" Foreground="#10b981" FontWeight="Bold" BorderBrush="#1e293b"/>
+                                <Button x:Name="BtnTopUpWallet" Content="XẬP NHẬN NẠP TIỀN VÀO TÀI KHOẢN" Background="#10b981" Foreground="white" Padding="10" FontWeight="Bold"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Grid Margin="0,16,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Button Grid.Column="0" Content="Thêm Hội Viên" Margin="0,0,4,0" Background="DarkRed" Foreground="white" Padding="10"/>
+                            <Button Grid.Column="1" Content="Vô Hiệu Hóa" Margin="4,0,0,0" Background="DarkRed" Foreground="white" Padding="10"/>
+                        </Grid>
+                    </StackPanel>
+                </ScrollViewer>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

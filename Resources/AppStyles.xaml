@@ -1,0 +1,288 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <SolidColorBrush x:Key="BackgroundMainBrush" Color="#020617"/>
+    <!-- Slate 950 - Màu nền toàn hệ thống -->
+    <SolidColorBrush x:Key="BackgroundCardBrush" Color="#0f172a"/>
+    <!-- Slate 900 - Màu nền Panel/Card phụ -->
+    <SolidColorBrush x:Key="BackgroundInputBrush" Color="#030712"/>
+    <!-- Gray 950 - Màu nền các ô nhập liệu -->
+    <SolidColorBrush x:Key="BorderDarkBrush" Color="#1e293b"/>
+    <!-- Slate 800 - Viền biên tiêu chuẩn -->
+
+    <!-- Neon Highlights -->
+    <SolidColorBrush x:Key="NeonIndigoBrush" Color="#6366f1"/>
+    <!-- Indigo 500 - Màu nhấn chính thương hiệu -->
+    <SolidColorBrush x:Key="NeonIndigoHoverBrush" Color="#4f46e5"/>
+    <!-- Indigo 600 - Hiệu ứng khi lướt chuột qua -->
+    <SolidColorBrush x:Key="NeonTealBrush" Color="#06b6d4"/>
+    <!-- Teal Accent - Dành cho các trạm máy Vip -->
+    <SolidColorBrush x:Key="SuccessGreenBrush" Color="#10b981"/>
+    <!-- Emerald 500 - Trạng thái máy Online/Thanh toán xong -->
+    <SolidColorBrush x:Key="ErrorRoseBrush" Color="#f43f5e"/>
+    <!-- Rose 500 - Trạng thái máy Đột xuất, lỗi kết nối -->
+    <SolidColorBrush x:Key="WarningAmberBrush" Color="#f59e0b"/>
+    <!-- Amber 500 - Cảnh cáo, hết giờ máy -->
+
+    <!-- Text Colors -->
+    <SolidColorBrush x:Key="TextMainBrush" Color="#f8fafc"/>
+    <!-- Slate 50 - Chữ sáng rõ nét -->
+    <SolidColorBrush x:Key="TextMutedBrush" Color="#64748b"/>
+    <!-- Slate 400 - Chữ mờ chú thích -->
+    <SolidColorBrush x:Key="TextHighlightBrush" Color="#a5b4fc"/>
+    <!-- Indigo 300 - Điểm nhấn chữ số -->
+
+    <!-- Font Standard Settings -->
+    <sys:Double x:Key="FontSizeNormal">12</sys:Double>
+    <sys:Double x:Key="FontSizeHeader">14</sys:Double>
+    <sys:Double x:Key="FontSizeBigHeading">20</sys:Double>
+
+    <!-- Font Family -->
+    <FontFamily x:Key="SansFontFamily">Segoe UI, Inter, Arial, sans-serif</FontFamily>
+    <FontFamily x:Key="MonoFontFamily">Consolas, Lucida Console, Courier New</FontFamily>
+
+    <!-- 2. SHADOW EFFECT (Hiệu ứng ánh sáng dịu bảng điều khiển) -->
+    <DropShadowEffect x:Key="CardShadow" 
+                      Color="#000000" 
+                      BlurRadius="15" 
+                      Direction="270" 
+                      ShadowDepth="3" 
+                      Opacity="0.4"/>
+
+    <!-- 3. STYLES CỦA CÁC ĐỐI TƯỢNG ĐIỀU KHIỂN CƠ BẢN (WPF UI CONTROLS) -->
+
+    <!-- Style Border Panel (Card Bo Góc) -->
+    <Style x:Key="CyberCardBorder" TargetType="Border">
+        <Setter Property="Background" Value="{StaticResource BackgroundCardBrush}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource BorderDarkBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="12"/>
+        <Setter Property="Padding" Value="15"/>
+        <Setter Property="Effect" Value="{StaticResource CardShadow}"/>
+    </Style>
+
+    <!-- Style Tiêu Đề Cột / Label -->
+    <Style x:Key="CyberFormLabel" TargetType="Label">
+        <Setter Property="Foreground" Value="{StaticResource TextHighlightBrush}"/>
+        <Setter Property="FontSize" Value="{StaticResource FontSizeNormal}"/>
+        <Setter Property="FontFamily" Value="{StaticResource SansFontFamily}"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Margin" Value="0,0,0,4"/>
+    </Style>
+
+    <!-- Style Ô Nhập Liệu (TextBox Cybernet Style) -->
+    <Style TargetType="TextBox">
+        <Setter Property="Background" Value="{StaticResource BackgroundInputBrush}"/>
+        <Setter Property="Foreground" Value="{StaticResource TextMainBrush}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource BorderDarkBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Padding" Value="10,8,10,8"/>
+        <Setter Property="FontFamily" Value="{StaticResource SansFontFamily}"/>
+        <Setter Property="FontSize" Value="{StaticResource FontSizeNormal}"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TextBox">
+                    <Border Name="Border"
+                            CornerRadius="8"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}">
+                        <ScrollViewer x:Name="PART_ContentHost" Margin="2,0,2,0"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <!-- Hiển thị khi ô nhập dữ liệu được Focus -->
+                        <Trigger Property="IsFocused" Value="True">
+                            <Setter TargetName="Border" Property="BorderBrush" Value="{StaticResource NeonIndigoBrush}"/>
+                            <Setter Property="Background" Value="#090d16"/>
+                        </Trigger>
+                        <!-- Khi Disable ô nhập liệu -->
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Border" Property="Background" Value="#0b0f19"/>
+                            <Setter Property="Foreground" Value="{StaticResource TextMutedBrush}"/>
+                            <Setter TargetName="Border" Property="BorderBrush" Value="#0f172a"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Style PasswordBox Đồng Bộ TextBox -->
+    <Style TargetType="PasswordBox">
+        <Setter Property="Background" Value="{StaticResource BackgroundInputBrush}"/>
+        <Setter Property="Foreground" Value="{StaticResource TextMainBrush}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource BorderDarkBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Padding" Value="10,8,10,8"/>
+        <Setter Property="FontFamily" Value="{StaticResource SansFontFamily}"/>
+        <Setter Property="FontSize" Value="{StaticResource FontSizeNormal}"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="PasswordBox">
+                    <Border Name="Border"
+                            CornerRadius="8"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}">
+                        <ScrollViewer x:Name="PART_ContentHost" Margin="2,0,2,0"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsFocused" Value="True">
+                            <Setter TargetName="Border" Property="BorderBrush" Value="{StaticResource NeonIndigoBrush}"/>
+                            <Setter Property="Background" Value="#090d16"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Style Nút Flat Thủy Tinh (Modern Button Style) -->
+    <Style TargetType="Button">
+        <Setter Property="Background" Value="{StaticResource NeonIndigoBrush}"/>
+        <Setter Property="Foreground" Value="{StaticResource TextMainBrush}"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Padding" Value="15,10,15,10"/>
+        <Setter Property="FontFamily" Value="{StaticResource SansFontFamily}"/>
+        <Setter Property="FontSize" Value="{StaticResource FontSizeNormal}"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border Name="Border"
+                            CornerRadius="8"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <!-- Lướt chuột qua (Hover Effect) -->
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Border" Property="Background" Value="{StaticResource NeonIndigoHoverBrush}"/>
+                            <Setter TargetName="Border" Property="Effect">
+                                <Setter.Value>
+                                    <DropShadowEffect Color="#6366f1" BlurRadius="10" ShadowDepth="0" Opacity="0.5"/>
+                                </Setter.Value>
+                            </Setter>
+                        </Trigger>
+                        <!-- Click chuột (Pressed State) -->
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="Border" Property="Background" Value="#3730a3"/>
+                        </Trigger>
+                        <!-- Trạng thái Button bị khóa -->
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Border" Property="Background" Value="#1e293b"/>
+                            <Setter Property="Foreground" Value="{StaticResource TextMutedBrush}"/>
+                            <Setter Property="Cursor" Value="No"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Style Nút Tròn Nhỏ Thường (Dành cho việc Tắt máy/Mở khóa riêng trạm) -->
+    <Style x:Key="SquareOptionButton" TargetType="Button">
+        <Setter Property="Background" Value="#172554"/>
+        <Setter Property="Foreground" Value="#a5b4fc"/>
+        <Setter Property="BorderBrush" Value="#1e3a8a"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Padding" Value="8"/>
+    
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border Name="Border"
+                            CornerRadius="6"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Border" Property="Background" Value="#1e40af"/>
+                            <Setter TargetName="Border" Property="BorderBrush" Value="{StaticResource NeonIndigoBrush}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- 4. ĐỊNH DẠNG BẢNG DỮ LIỆU GRID SỨC CHỨA CAO (Cyber DataGrid Theme) -->
+    <Style TargetType="DataGrid">
+        <Setter Property="Background" Value="{StaticResource BackgroundCardBrush}"/>
+        <Setter Property="RowBackground" Value="#0a0f1d"/>
+        <Setter Property="AlternatingRowBackground" Value="{StaticResource BackgroundCardBrush}"/>
+        <Setter Property="Foreground" Value="{StaticResource TextMainBrush}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource BorderDarkBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+        <Setter Property="HorizontalGridLinesBrush" Value="#1e293b"/>
+        <Setter Property="RowHeaderWidth" Value="0"/>
+        <Setter Property="HeadersVisibility" Value="Column"/>
+        <Setter Property="AutoGenerateColumns" Value="False"/>
+        <Setter Property="CanUserAddRows" Value="False"/>
+        <Setter Property="FontSize" Value="11"/>
+        <Setter Property="FontFamily" Value="{StaticResource SansFontFamily}"/>
+    </Style>
+
+    <!-- Cột tiêu đề DataGrid Header -->
+    <Style TargetType="DataGridColumnHeader">
+        <Setter Property="Background" Value="#020617"/>
+        <Setter Property="Foreground" Value="{StaticResource TextHighlightBrush}"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="Padding" Value="12,10,12,10"/>
+        <Setter Property="BorderBrush" Value="{StaticResource BorderDarkBrush}"/>
+        <Setter Property="BorderThickness" Value="0,0,1,1"/>
+        <Setter Property="HorizontalContentAlignment" Value="Left"/>
+    </Style>
+
+    <!-- Hàng DataGrid Row -->
+    <Style TargetType="DataGridRow">
+        <Setter Property="BorderBrush" Value="Transparent"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Margin" Value="0,1,0,1"/>
+        <Style.Triggers>
+            <!-- Khi dòng được chọn -->
+            <Trigger Property="IsSelected" Value="True">
+                <Setter Property="Background" Value="#1d4ed8"/>
+                <!-- Màu xanh làm mờ nổi bật dòng được chọn -->
+                <Setter Property="Foreground" Value="White"/>
+            </Trigger>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="#1e293b"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- Chỉnh sửa và định dạng Cell hiển thị của DataGrid -->
+    <Style TargetType="DataGridCell">
+        <Setter Property="Padding" Value="10,8,10,8"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplateTargetType="DataGridCell">
+                    <Border Name="Border" Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}">
+                        <ContentPresenter VerticalAlignment="Center"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ScrollBar Cyberpunk Minimalist Template -->
+    <Style TargetType="ScrollBar">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Width" Value="8"/>
+        <Setter Property="BorderThickness" Value="0"/>
+    </Style>
+
+</ResourceDictionary>
+
